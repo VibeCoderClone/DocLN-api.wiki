@@ -100,7 +100,7 @@ moeDocLN
 
 ## 6.1. retrieve_larvile_token(url: str, login_cookies: dict = {}) -> dict
 
-Lấy CSRF token (Laravel `_token`) từ một trang yêu cầu xác thực.
+Lấy CSRF token và Laravel `_token`.
 
 ### Tham số
 
@@ -114,7 +114,7 @@ Lấy CSRF token (Laravel `_token`) từ một trang yêu cầu xác thực.
 
 ```python
 {
-    "token": "<csrf_token>",
+    "token": "<laravel_token>",
     "cookies": {...}
 }
 ```
@@ -141,7 +141,7 @@ Lấy CSRF token (Laravel `_token`) từ một trang yêu cầu xác thực.
 | ------- | ------------------------------ |
 | dict    | Cookie đăng nhập thành công    |
 | "E1"    | HTTP status login không hợp lệ |
-| "E2"    | Không lấy được CSRF token      |
+| "E2"    | Fail pattern                   |
 
 ---
 
@@ -213,7 +213,7 @@ Trạng thái truyện theo `TrangThai`. Mặc định: 2 (Tạm ngừng).
 
 ## 7.2. get_series_id(login_cookies: dict, title: str) -> int
 
-Chưa được triển khai.
+Chưa code.
 
 ---
 
