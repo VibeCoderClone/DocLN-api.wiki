@@ -363,14 +363,14 @@ moeDocLN.ChapterActions.create_chapter_entry(
 
 ---
 
-~~# 12. TODO / Roadmap ~~
+# 12. TODO / Roadmap
 
-~~* Implement `get_series_id`~~
-~~* Thêm session manager     ~~
-~~* Thêm async API           ~~
-~~* Thêm retry và rate limit ~~
-~~* Chuyển mapping sang Enum ~~
-~~* CLI tool quản lý DocLN   ~~
+* Implement `get_series_id`
+* Thêm session manager     
+* Thêm async API           
+* Thêm retry và rate limit 
+* Chuyển mapping sang Enum 
+* CLI tool quản lý DocLN   
 
 ---
 
