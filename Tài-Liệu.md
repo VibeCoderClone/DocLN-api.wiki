@@ -1,24 +1,61 @@
-# retrieve_larvile_token(url: str, login_cookies: dict)
-## Tham số
-(Bắt buộc) Url : url (url của page có dùng laravel)
 
-(Bắt buộc) login_cookies: lấy từ hàm get_login_cookies.
-## Trả về
-Trả về token và cookies dưới dạng dict, Nếu không tìm thấy sẽ trả về False
-# get_login_cookies(username: str, password: str, isTemporary: bool = False)
-## Tham số
-(Bắt buộc) username : email tài khoản (bot)
+# Lớp `NovelsAction`
 
-(Bắt buộc) password : mật khẩu tài khoản (bot)
-isTemporary : Tạm thời hay không? mặc định không
-## Trả về
-Trả về str "E2" nếu lỗi pattern
+---
 
-Trả về str "E1" nếu status không phải 200
+## `create_novel_entry(...)`
 
-Trả về cookies dưới dạng dict 
+```python
+create_novel_entry(
+    login_cookies: dict,
+    title: str,
+    author: str,
+    illustrator: str,
+    genres: list,
+    summary: str,
+    extra: str,
+    type_: int = 2,
+    group_id: int = 1,
+    altname: str = '',
+    is_mature: int = 0,
+    status: int = 2
+) -> int
+````
 
-(Cách dùng: thêm cái này vào cookies)
+### 📥 Tham số
 
+| Tên             | Bắt buộc | Kiểu | Mô tả                                     |
+| --------------- | -------- | ---- | ----------------------------------------- |
+| `login_cookies` | ✅        | dict | Cookie đăng nhập từ `get_login_cookies()` |
+| `title`         | ✅        | str  | Tựa đề truyện                             |
+| `author`        | ❌        | str  | Tác giả                                   |
+| `illustrator`   | ❌        | str  | Họa sĩ minh họa                           |
+| `genres`        | ❌        | list | Danh sách thể loại                        |
+| `summary`       | ❌        | str  | Tóm tắt nội dung                          |
+| `extra`         | ❌        | str  | Thông tin bổ sung                         |
+| `type_`         | ❌        | int  | Loại truyện (mặc định: 2)                 |
+| `group_id`      | ❌        | int  | ID nhóm dịch (mặc định: 1)                |
+| `altname`       | ❌        | str  | Tên khác                                  |
+| `is_mature`     | ❌        | int  | Nội dung 18+ (0/1)                        |
+| `status`        | ❌        | int  | Trạng thái truyện (mặc định: 2)           |
 
+---
 
+### 📤 Giá trị trả về
+
+* `int`: ID của novel vừa được tạo thành công.
+
+---
+
+### 💡 Ví dụ
+
+```python
+action = NovelsAction()
+novel_id = action.create_novel_entry(
+    login_cookies=cookies,
+    title="Overpowered Hero",
+    author="John Doe",
+    genres=["Action", "Fantasy"],
+    summary="Một thằng main quá bá đạo.",
+)
+```
