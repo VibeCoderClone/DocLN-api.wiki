@@ -28,12 +28,12 @@ from time import time
 
 # 3. Mapping hệ thống
 
-## 3.1. Thể loại (`TheLoai`)
+## 3.1. Thể loại (`Genres`)
 
 Dictionary ánh xạ tên thể loại sang ID hệ thống của DocLN.
 
 ```python
-TheLoai = {
+Genres = {
   "Action": 1,
   "Adapted to Anime": 49,
   ...
@@ -45,10 +45,10 @@ Dùng trong tham số `genres` khi tạo hoặc chỉnh sửa truyện.
 
 ---
 
-## 3.2. Trạng thái truyện (`TrangThai`)
+## 3.2. Trạng thái truyện (`Status`)
 
 ```python
-TrangThai = {
+Status = {
     "Đang tiến hành": 1,
     "Tạm ngừng": 2,
     "Đã hoàn thành": 3
@@ -57,14 +57,27 @@ TrangThai = {
 
 ---
 
-## 3.3. Loại truyện (`Loai`)
+## 3.3. Loại truyện (`Type`)
 
 ```python
-Loai = {
+Type = {
     "Truyện Dịch": 1,
     "AI Dịch": 2,
     "Sáng tác": 3
 }
+```
+
+VD : 
+```python
+from docln_api import woh
+# Genres Example
+print("My favourite genre is yuri! ID : " + woh.Mapping["Genres"]["Yuri"])
+
+# Type Example
+print(woh.Mapping["Type"]["Truyện Dịch"])
+
+# Status Example
+print(woh.Mapping["Status"]["Đang tiến hành"]
 ```
 
 ---
@@ -140,8 +153,7 @@ Lấy CSRF token và Laravel `_token`.
 | Giá trị | Ý nghĩa                        |
 | ------- | ------------------------------ |
 | dict    | Cookie đăng nhập thành công    |
-| "E1"    | HTTP status login không hợp lệ |
-| "E2"    | Fail pattern                   |
+| False   | HTTP status login không hợp lệ |
 
 ---
 
@@ -302,7 +314,7 @@ Tạo ghi chú trong volume.
 | Giá trị | Ý nghĩa        |
 | ------- | -------------- |
 | note_id | Tạo thành công |
-| -1      | Thất bại       |
+| False   | Thất bại       |
 
 ---
 
@@ -319,7 +331,7 @@ cookies = moeDocLN.Authentication.get_login_cookies("user", "pass")
 ## 10.2. Tạo truyện
 
 ```python
-moeDocLN.NovelsActions.create_novel_entry(
+moeDocLN.NovelsActions.create_novel(
     cookies,
     title="Test Novel",
     author="Author",
@@ -335,7 +347,7 @@ moeDocLN.NovelsActions.create_novel_entry(
 ## 10.3. Tạo volume
 
 ```python
-moeDocLN.BookActions.create_book_entry(cookies, 123, "Volume 1")
+moeDocLN.BookActions.create_book(cookies, 123, "Volume 1")
 ```
 
 ---
@@ -343,11 +355,11 @@ moeDocLN.BookActions.create_book_entry(cookies, 123, "Volume 1")
 ## 10.4. Đăng chương
 
 ```python
-moeDocLN.ChapterActions.create_chapter_entry(
+moeDocLN.ChapterActions.create_chapter(
     cookies,
     456,
     "Chapter 1",
-    "<p>Hello world</p>"
+    "<p>Hello world</p>" #HTML, <br> khong hoat dong, dung \n
 )
 ```
 
@@ -366,9 +378,7 @@ moeDocLN.ChapterActions.create_chapter_entry(
 # 12. TODO / Roadmap
 
 * Implement `get_series_id`
-* Thêm session manager     
 * Thêm async API           
-* Thêm retry và rate limit 
 * Chuyển mapping sang Enum 
 * CLI tool quản lý DocLN   
 
